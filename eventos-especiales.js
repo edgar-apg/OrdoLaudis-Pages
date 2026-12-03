@@ -30,19 +30,31 @@ const ORDO_ADVENT_EVENTS = {
     eyebrow: "Guía litúrgica · México 2026",
     title: "Segundo Domingo de Adviento",
     subtitle: "6 de diciembre de 2026 · Migrantes y refugiados: el rostro de Cristo en el camino",
-    contentPath: "./eventos/adviento-navidad/segundo-domingo.html?v=3"
+    contentPath: "./eventos/adviento-navidad/segundo-domingo.html?v=3",
+    pdf: "./eventos/adviento-navidad/Guia_liturgica_para_Mexico.pdf?v=1",
+    pdfPlacement: "subtitle",
+    downloadName: "Guia_liturgica_para_Mexico.pdf",
+    downloadLabel: "Descargar Guía Litúrgica"
   },
   "tercer-domingo": {
     eyebrow: "Guía litúrgica · México 2026",
     title: "Tercer Domingo de Adviento · Gaudete",
     subtitle: "13 de diciembre de 2026 · Pueblos originarios, su territorio, su cultura y el cuidado de la casa común",
-    contentPath: "./eventos/adviento-navidad/tercer-domingo.html?v=3"
+    contentPath: "./eventos/adviento-navidad/tercer-domingo.html?v=3",
+    pdf: "./eventos/adviento-navidad/Guia_liturgica_para_Mexico.pdf?v=1",
+    pdfPlacement: "subtitle",
+    downloadName: "Guia_liturgica_para_Mexico.pdf",
+    downloadLabel: "Descargar Guía Litúrgica"
   },
   "cuarto-domingo": {
     eyebrow: "Guía litúrgica · México 2026",
     title: "Cuarto Domingo de Adviento",
     subtitle: "20 de diciembre de 2026 · Oración por las mujeres, niñas y jóvenes violentadas en México, por las madres buscadoras y por la conversión de los generadores de violencia",
-    contentPath: "./eventos/adviento-navidad/cuarto-domingo.html?v=3"
+    contentPath: "./eventos/adviento-navidad/cuarto-domingo.html?v=3",
+    pdf: "./eventos/adviento-navidad/Guia_liturgica_para_Mexico.pdf?v=1",
+    pdfPlacement: "subtitle",
+    downloadName: "Guia_liturgica_para_Mexico.pdf",
+    downloadLabel: "Descargar Guía Litúrgica"
   },
   "navidad": {
     eyebrow: "Guía litúrgica · México 2026",

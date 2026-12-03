@@ -969,10 +969,10 @@ function resetMisalGuide() {
 
 function getAdventKeyForDate(dateValue = dateInput?.value || "") {
   if (!dateValue.startsWith("2026-")) return DEFAULT_KEY.adviento;
-  if (dateValue < "2026-12-06") return "primer-domingo";
-  if (dateValue < "2026-12-13") return "segundo-domingo";
-  if (dateValue < "2026-12-20") return "tercer-domingo";
-  if (dateValue < "2026-12-24") return "cuarto-domingo";
+  if (dateValue < "2026-11-30") return "primer-domingo";
+  if (dateValue < "2026-12-07") return "segundo-domingo";
+  if (dateValue < "2026-12-14") return "tercer-domingo";
+  if (dateValue < "2026-12-21") return "cuarto-domingo";
   if (dateValue <= "2026-12-31") return "navidad";
   return DEFAULT_KEY.adviento;
 }
