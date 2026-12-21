@@ -98,6 +98,8 @@ let activeKey = {
   orden: DEFAULT_KEY.orden,
   adviento: DEFAULT_KEY.adviento
 };
+let activeChristmasMass = "misa-vigilia";
+let followAdventClock = false;
 
 let shouldCenterSpecialOnLoad = false;
 
@@ -116,9 +118,11 @@ const liturgiaTabs = document.getElementById("liturgia-tabs");
 const misalTabs = document.getElementById("misal-tabs");
 const ordenTabs = document.getElementById("orden-tabs");
 const advientoTabs = document.getElementById("adviento-tabs");
+const christmasMassButtons = document.getElementById("christmas-mass-buttons");
 const dateSection = document.getElementById("date-section");
 const viewerWrap = document.querySelector(".viewer-wrap");
 const ordenViewer = document.getElementById("orden-viewer");
+const specialActions = document.querySelector(".special-actions");
 const ordenBody = document.getElementById("orden-body");
 const ordenTitle = document.getElementById("orden-title");
 const ordenEyebrow = document.getElementById("orden-eyebrow");
@@ -518,7 +522,12 @@ function getAdventEvents() {
 }
 
 function getActiveSpecialEvent() {
-  if (activeMode === "adviento") return getAdventEvents()[activeKey.adviento] || null;
+  if (activeMode === "adviento") {
+    const eventData = getAdventEvents()[activeKey.adviento];
+    if (!eventData) return null;
+    const massPath = eventData.massContentPaths?.[activeChristmasMass];
+    return massPath ? { ...eventData, contentPath: massPath } : eventData;
+  }
   return getSpecialEvents()[activeKey.orden] || null;
 }
 
@@ -638,7 +647,11 @@ async function updateSpecialEventView(options = {}) {
     const hasPdf = Boolean(eventData.pdf);
     const placeUnderSubtitle = eventData.pdfPlacement === "subtitle";
     const destination = placeUnderSubtitle ? ordenPdfSubtitleSlot : document.querySelector(".special-actions");
-    if (destination && ordenPdfLink.parentElement !== destination) destination.appendChild(ordenPdfLink);
+    if (destination) {
+      const massButtons = placeUnderSubtitle ? destination.querySelector("#christmas-mass-buttons") : null;
+      if (massButtons) destination.insertBefore(ordenPdfLink, massButtons);
+      else if (ordenPdfLink.parentElement !== destination) destination.appendChild(ordenPdfLink);
+    }
     if (ordenPdfSubtitleSlot) {
       const hideSubtitleSlot = !hasPdf || !placeUnderSubtitle;
       ordenPdfSubtitleSlot.hidden = hideSubtitleSlot;
@@ -673,6 +686,9 @@ async function updateSpecialEventView(options = {}) {
   }
 
   if (ordenBody) ordenBody.scrollTop = 0;
+  if (activeMode === "adviento" && isChristmasDateKey(activeKey.adviento)) {
+    scrollAdventMassIntoView(activeChristmasMass);
+  }
 
   if (options.scrollToViewer) {
     scrollViewerIntoCenter();
@@ -683,13 +699,19 @@ async function updateSpecialEventView(options = {}) {
 
 function activateAdventEventFromUrl() {
   const requested = new URLSearchParams(window.location.search).get("adviento") || "";
-  const requestedKey = requested === "auto" ? getAdventKeyForDate(dateInput?.value || "") : requested;
+  const isAutomatic = requested === "auto";
+  const selection = getAdventSelectionForDateTime();
+  const requestedKey = isAutomatic
+    ? selection.key
+    : requested === "navidad" ? "25-diciembre" : requested;
   const events = getAdventEvents();
 
   if (!requestedKey || !events[requestedKey]) return false;
 
   activeMode = "adviento";
   activeKey.adviento = requestedKey;
+  activeChristmasMass = getChristmasMassForKey(requestedKey, selection);
+  followAdventClock = isAutomatic;
   shouldCenterSpecialOnLoad = shouldCenterFromUrl();
   resetLiturgyGuide();
   resetMisalGuide();
@@ -917,6 +939,14 @@ function updateTabs() {
     advientoTabs.hidden = activeMode !== "adviento";
     advientoTabs.classList.toggle("hidden", activeMode !== "adviento");
   }
+  const showChristmasMassButtons = activeMode === "adviento" && isChristmasDateKey(activeKey.adviento);
+  if (christmasMassButtons) {
+    christmasMassButtons.hidden = !showChristmasMassButtons;
+    christmasMassButtons.classList.toggle("hidden", !showChristmasMassButtons);
+  }
+  if (specialActions) {
+    specialActions.classList.toggle("christmas-mass-active", showChristmasMassButtons);
+  }
   if (dateSection) {
     dateSection.hidden = activeMode === "adviento";
   }
@@ -950,6 +980,14 @@ function updateTabs() {
   document.querySelectorAll("#adviento-tabs button").forEach(button => {
     button.classList.toggle("active", button.dataset.key === activeKey.adviento);
   });
+  document.querySelectorAll("#christmas-mass-buttons button").forEach(button => {
+    const showButton = button.dataset.dateKey === activeKey.adviento;
+    button.hidden = !showButton;
+    button.classList.toggle("hidden", !showButton);
+    const isActive = button.dataset.massKey === activeChristmasMass;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", isActive ? "true" : "false");
+  });
 
   updateSuggestedHourUI();
   scrollActiveLiturgyTabIntoView();
@@ -967,21 +1005,71 @@ function resetMisalGuide() {
   updateMisalGuideUI();
 }
 
-function getAdventKeyForDate(dateValue = dateInput?.value || "") {
-  if (!dateValue.startsWith("2026-")) return DEFAULT_KEY.adviento;
-  if (dateValue < "2026-11-30") return "primer-domingo";
-  if (dateValue < "2026-12-07") return "segundo-domingo";
-  if (dateValue < "2026-12-14") return "tercer-domingo";
-  if (dateValue < "2026-12-21") return "cuarto-domingo";
-  if (dateValue <= "2026-12-31") return "navidad";
-  return DEFAULT_KEY.adviento;
+function getAdventSelectionForDateTime(dateValue = localDateString(), now = new Date()) {
+  if (!dateValue.startsWith("2026-")) return { key: DEFAULT_KEY.adviento, mass: null };
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  if (dateValue < "2026-11-30") return { key: "primer-domingo", mass: null };
+  if (dateValue < "2026-12-07") return { key: "segundo-domingo", mass: null };
+  if (dateValue < "2026-12-14") return { key: "tercer-domingo", mass: null };
+  if (dateValue < "2026-12-21") return { key: "cuarto-domingo", mass: null };
+  if (dateValue < "2026-12-24") return { key: "24-diciembre", mass: "misa-vigilia" };
+  if (dateValue === "2026-12-24") {
+    return { key: "24-diciembre", mass: minutes >= 23 * 60 + 55 ? "misa-noche" : "misa-vigilia" };
+  }
+  if (dateValue === "2026-12-25") {
+    if (minutes < 2 * 60) return { key: "24-diciembre", mass: "misa-noche" };
+    if (minutes < 7 * 60 + 30) return { key: "25-diciembre", mass: "misa-aurora" };
+    return { key: "25-diciembre", mass: "misa-dia" };
+  }
+  if (dateValue <= "2026-12-31") return { key: "25-diciembre", mass: "misa-dia" };
+  return { key: DEFAULT_KEY.adviento, mass: null };
+}
+
+function isChristmasDateKey(key) {
+  return key === "24-diciembre" || key === "25-diciembre";
+}
+
+function getDefaultChristmasMass(key) {
+  if (key === "24-diciembre") return "misa-vigilia";
+  if (key === "25-diciembre") return "misa-aurora";
+  return "misa-vigilia";
+}
+
+function getChristmasMassForKey(key, selection = getAdventSelectionForDateTime()) {
+  return selection.key === key && selection.mass ? selection.mass : getDefaultChristmasMass(key);
+}
+
+function scrollAdventMassIntoView(massKey) {
+  if (!ordenBody || !ordenContent || !massKey) return;
+  const target = ordenContent.querySelector(`#${massKey}`);
+  if (!target) return;
+  const bodyTop = ordenBody.getBoundingClientRect().top;
+  const targetTop = target.getBoundingClientRect().top;
+  ordenBody.scrollTo({
+    top: ordenBody.scrollTop + targetTop - bodyTop - 12,
+    behavior: "smooth"
+  });
+}
+
+function updateAdventSelectionFromClock() {
+  if (!followAdventClock || activeMode !== "adviento") return;
+  const selection = getAdventSelectionForDateTime();
+  const nextMass = selection.mass || getDefaultChristmasMass(selection.key);
+  if (selection.key === activeKey.adviento && nextMass === activeChristmasMass) return;
+  activeKey.adviento = selection.key;
+  activeChristmasMass = nextMass;
+  updateTabs();
+  updateViewer({ scrollToViewer: false });
 }
 
 function setMode(mode, fromGuide = false) {
   activeMode = mode;
 
   if (mode === "adviento") {
-    activeKey.adviento = getAdventKeyForDate();
+    const selection = getAdventSelectionForDateTime();
+    activeKey.adviento = selection.key;
+    activeChristmasMass = getChristmasMassForKey(selection.key, selection);
+    followAdventClock = true;
   }
 
   if (!fromGuide) {
@@ -1002,6 +1090,10 @@ function setMode(mode, fromGuide = false) {
 function setKey(mode, key, fromGuide = false) {
   activeMode = mode;
   activeKey[mode] = key;
+  if (mode === "adviento") {
+    activeChristmasMass = getChristmasMassForKey(key);
+    followAdventClock = false;
+  }
 
   if (!fromGuide) {
     resetLiturgyGuide();
@@ -1188,6 +1280,15 @@ document.querySelectorAll("#adviento-tabs button").forEach(button => {
   });
 });
 
+document.querySelectorAll("#christmas-mass-buttons button").forEach(button => {
+  button.addEventListener("click", () => {
+    activeChristmasMass = button.dataset.massKey;
+    followAdventClock = false;
+    updateTabs();
+    updateViewer({ scrollToViewer: false });
+  });
+});
+
 guideCards.forEach(card => {
   card.addEventListener("click", () => {
     startLiturgyGuide(card.dataset.sequence);
@@ -1267,7 +1368,10 @@ misalGuideExit.addEventListener("click", () => {
 
 dateInput.addEventListener("change", () => {
   if (activeMode === "adviento") {
-    activeKey.adviento = getAdventKeyForDate(dateInput.value);
+    const selection = getAdventSelectionForDateTime(dateInput.value, new Date());
+    activeKey.adviento = selection.key;
+    activeChristmasMass = getChristmasMassForKey(selection.key, selection);
+    followAdventClock = false;
     updateTabs();
   }
 
@@ -1331,6 +1435,7 @@ updateLiturgyGuideUI();
 updateMisalGuideUI();
 updateTabs();
 updateViewer({ scrollToViewer: shouldCenterSpecialOnLoad });
+window.setInterval(updateAdventSelectionFromClock, 60000);
 
 /* Música ambiental aleatoria */
 const musicTracks = [

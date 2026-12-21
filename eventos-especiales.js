@@ -56,10 +56,32 @@ const ORDO_ADVENT_EVENTS = {
     downloadName: "Guia_liturgica_para_Mexico.pdf",
     downloadLabel: "Descargar Guía Litúrgica"
   },
-  "navidad": {
+  "24-diciembre": {
     eyebrow: "Guía litúrgica · México 2026",
-    title: "Navidad · Solemnidad de la Natividad del Señor",
-    subtitle: "24 y 25 de diciembre de 2026 · El Verbo se hizo carne y habitó entre nosotros",
-    contentPath: "./eventos/adviento-navidad/navidad.html?v=3"
+    title: "Nochebuena",
+    subtitle: "Misa vespertina de la vigilia y Misa de la noche",
+    contentPath: "./eventos/adviento-navidad/misa-vespertina-vigilia.html?v=1",
+    massContentPaths: {
+      "misa-vigilia": "./eventos/adviento-navidad/misa-vespertina-vigilia.html?v=1",
+      "misa-noche": "./eventos/adviento-navidad/misa-noche.html?v=1"
+    },
+    pdf: "./eventos/adviento-navidad/Guia_liturgica_para_Mexico.pdf?v=1",
+    pdfPlacement: "subtitle",
+    downloadName: "Guia_liturgica_para_Mexico.pdf",
+    downloadLabel: "Descargar Guía Litúrgica"
+  },
+  "25-diciembre": {
+    eyebrow: "Guía litúrgica · México 2026",
+    title: "Navidad",
+    subtitle: "Misa de la aurora y Misa del día",
+    contentPath: "./eventos/adviento-navidad/misa-aurora.html?v=1",
+    massContentPaths: {
+      "misa-aurora": "./eventos/adviento-navidad/misa-aurora.html?v=1",
+      "misa-dia": "./eventos/adviento-navidad/misa-dia.html?v=1"
+    },
+    pdf: "./eventos/adviento-navidad/Guia_liturgica_para_Mexico.pdf?v=1",
+    pdfPlacement: "subtitle",
+    downloadName: "Guia_liturgica_para_Mexico.pdf",
+    downloadLabel: "Descargar Guía Litúrgica"
   }
 };

@@ -7,7 +7,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=adviento-navidad-2026-4">
+  <link rel="stylesheet" href="./styles.css?v=adviento-navidad-2026-8">
 </head>
 <body>
 
@@ -205,7 +205,8 @@
     <button data-key="segundo-domingo">II Domingo · 6 dic</button>
     <button data-key="tercer-domingo">III Domingo · 13 dic</button>
     <button data-key="cuarto-domingo">IV Domingo · 20 dic</button>
-    <button data-key="navidad">Navidad · 24/25 dic</button>
+    <button data-key="24-diciembre">Nochebuena</button>
+    <button data-key="25-diciembre">Navidad</button>
   </nav>
 
 
@@ -219,10 +220,17 @@
           <span id="orden-eyebrow" class="special-eyebrow">Orden de Predicadores</span>
           <h2 id="orden-title">Vísperas Santiago, Apóstol</h2>
           <p id="orden-subtitle">Provincia de Santiago de México</p>
-          <p id="orden-pdf-subtitle-slot" class="special-subtitle-actions hidden"></p>
+          <div id="orden-pdf-subtitle-slot" class="special-subtitle-actions hidden">
+          </div>
         </div>
 
         <div class="special-actions">
+          <div id="christmas-mass-buttons" class="christmas-mass-actions hidden" aria-label="Misas de Nochebuena y Navidad" hidden>
+            <button class="santoral-link secondary" type="button" data-date-key="24-diciembre" data-mass-key="misa-vigilia" aria-pressed="false">Misa vespertina de la vigilia</button>
+            <button class="santoral-link secondary" type="button" data-date-key="24-diciembre" data-mass-key="misa-noche" aria-pressed="false">Misa de la noche</button>
+            <button class="santoral-link secondary" type="button" data-date-key="25-diciembre" data-mass-key="misa-aurora" aria-pressed="false">Misa de la aurora</button>
+            <button class="santoral-link secondary" type="button" data-date-key="25-diciembre" data-mass-key="misa-dia" aria-pressed="false">Misa del día</button>
+          </div>
           <div class="special-font-controls" aria-label="Tamaño del texto">
             <button id="orden-font-decrease" type="button" aria-label="Disminuir tamaño del texto">-</button>
             <button id="orden-font-increase" type="button" aria-label="Aumentar tamaño del texto">+</button>
@@ -273,7 +281,7 @@
 <button id="scroll-top-fab" class="scroll-top-fab hidden" type="button" aria-label="Volver al inicio" title="Volver arriba">↑</button>
 
 <script src="santoral-dominicano.js?v=ordo-header-movil-izquierda-37"></script>
-<script src="eventos-especiales.js?v=adviento-navidad-2026-5"></script>
-<script src="app.js?v=adviento-navidad-2026-5"></script>
+<script src="eventos-especiales.js?v=adviento-navidad-2026-8"></script>
+<script src="app.js?v=adviento-navidad-2026-8"></script>
 </body>
 </html>

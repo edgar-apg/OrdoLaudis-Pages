@@ -3636,3 +3636,60 @@ footer {
   .advent-reading-frame { min-height: 36rem; }
   .special-subtitle-actions .santoral-link { width: 100%; }
 }
+
+.special-subtitle-actions {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  flex-wrap: wrap;
+  margin-top: .28rem;
+}
+
+.special-subtitle-actions .santoral-link {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  white-space: normal;
+}
+
+.christmas-mass-actions {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  flex-wrap: wrap;
+}
+
+.christmas-mass-actions button.active {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.special-actions.christmas-mass-active {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .42rem;
+}
+
+.special-actions.christmas-mass-active .christmas-mass-actions {
+  max-width: min(27rem, 100%);
+  justify-content: flex-end;
+}
+
+@media (max-width: 560px) {
+  .special-subtitle-actions .santoral-link { width: auto !important; }
+  .christmas-mass-actions .santoral-link {
+    padding: .32rem .46rem;
+    font-size: .6rem;
+    letter-spacing: .02em;
+  }
+}
+
+@media (max-width: 760px) {
+  .special-actions.christmas-mass-active {
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+  }
+}
