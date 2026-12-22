@@ -1265,7 +1265,7 @@ document.querySelectorAll("#christmas-mass-buttons button").forEach(button => {
     activeChristmasMass = button.dataset.massKey;
     followAdventClock = false;
     updateTabs();
-    updateViewer({ scrollToViewer: false });
+    updateViewer({ scrollToViewer: true });
   });
 });
 
