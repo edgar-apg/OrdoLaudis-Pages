@@ -536,11 +536,6 @@ function getRequestedSpecialEventKey() {
   return params.get("evento") || params.get("orden") || "";
 }
 
-function shouldCenterFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  return params.get("centrar") === "1" || window.location.hash === "#orden-viewer";
-}
-
 function isSpecialMode() {
   return activeMode === "orden" || activeMode === "adviento";
 }
@@ -686,10 +681,6 @@ async function updateSpecialEventView(options = {}) {
   }
 
   if (ordenBody) ordenBody.scrollTop = 0;
-  if (activeMode === "adviento" && isChristmasDateKey(activeKey.adviento)) {
-    scrollAdventMassIntoView(activeChristmasMass);
-  }
-
   if (options.scrollToViewer) {
     scrollViewerIntoCenter();
     window.setTimeout(scrollViewerIntoCenter, 180);
@@ -712,7 +703,7 @@ function activateAdventEventFromUrl() {
   activeKey.adviento = requestedKey;
   activeChristmasMass = getChristmasMassForKey(requestedKey, selection);
   followAdventClock = isAutomatic;
-  shouldCenterSpecialOnLoad = shouldCenterFromUrl();
+  shouldCenterSpecialOnLoad = true;
   resetLiturgyGuide();
   resetMisalGuide();
   activeDailyTool = null;
@@ -728,7 +719,7 @@ function activateSpecialEventFromUrl() {
 
   activeMode = "orden";
   activeKey.orden = requested;
-  shouldCenterSpecialOnLoad = shouldCenterFromUrl();
+  shouldCenterSpecialOnLoad = true;
   resetLiturgyGuide();
   resetMisalGuide();
   activeDailyTool = null;
@@ -947,6 +938,7 @@ function updateTabs() {
   if (specialActions) {
     specialActions.classList.toggle("christmas-mass-active", showChristmasMassButtons);
   }
+  document.querySelector(".special-header")?.classList.toggle("christmas-header-active", showChristmasMassButtons);
   if (dateSection) {
     dateSection.hidden = activeMode === "adviento";
   }
@@ -1037,18 +1029,6 @@ function getDefaultChristmasMass(key) {
 
 function getChristmasMassForKey(key, selection = getAdventSelectionForDateTime()) {
   return selection.key === key && selection.mass ? selection.mass : getDefaultChristmasMass(key);
-}
-
-function scrollAdventMassIntoView(massKey) {
-  if (!ordenBody || !ordenContent || !massKey) return;
-  const target = ordenContent.querySelector(`#${massKey}`);
-  if (!target) return;
-  const bodyTop = ordenBody.getBoundingClientRect().top;
-  const targetTop = target.getBoundingClientRect().top;
-  ordenBody.scrollTo({
-    top: ordenBody.scrollTop + targetTop - bodyTop - 12,
-    behavior: "smooth"
-  });
 }
 
 function updateAdventSelectionFromClock() {

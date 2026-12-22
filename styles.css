@@ -1088,6 +1088,7 @@ button:active,
   }
 }
 
+
 .suggested-hour-section {
   margin-top: -0.55rem;
 }
@@ -3691,5 +3692,119 @@ footer {
     flex-direction: column !important;
     align-items: flex-end !important;
     justify-content: flex-start !important;
+  }
+}
+
+/* Misas de Navidad: botones contenidos y legibles en pantallas estrechas. */
+.special-actions.christmas-mass-active {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 100%;
+  align-items: stretch;
+}
+
+.special-actions.christmas-mass-active .christmas-mass-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-content: stretch;
+}
+
+.christmas-mass-actions .santoral-link {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.35rem;
+  padding: .45rem .55rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.special-actions.christmas-mass-active .special-font-controls {
+  align-self: flex-end;
+}
+
+@media (max-width: 760px) {
+  .special-actions.christmas-mass-active {
+    align-items: stretch !important;
+    gap: .5rem !important;
+  }
+
+  .special-actions.christmas-mass-active .christmas-mass-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+  }
+
+  .christmas-mass-actions .santoral-link {
+    min-height: 2.6rem;
+    padding: .42rem .35rem !important;
+    font-size: .68rem !important;
+    letter-spacing: .01em !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+  }
+}
+
+/* En escritorio, título y PDF a la izquierda; las misas en un bloque compacto a la derecha. */
+.special-header.christmas-header-active {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 32rem);
+  gap: 1rem !important;
+  align-items: center !important;
+}
+
+.special-header.christmas-header-active > .special-title-wrap {
+  min-width: 0;
+}
+
+.special-header.christmas-header-active .special-actions.christmas-mass-active {
+  width: 100%;
+  max-width: 32rem;
+  min-width: 0;
+  flex: 0 1 auto;
+  justify-self: end;
+  align-items: stretch;
+}
+
+.special-header.christmas-header-active .christmas-mass-actions {
+  width: 100%;
+  max-width: 32rem;
+  align-self: flex-end;
+  gap: .5rem;
+}
+
+.special-header.christmas-header-active .christmas-mass-actions .santoral-link {
+  min-height: 2.5rem;
+  padding: .5rem .7rem;
+  font-size: .68rem;
+  letter-spacing: .04em;
+  line-height: 1.2;
+}
+
+@media (max-width: 900px) {
+  .special-header.christmas-header-active {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .special-header.christmas-header-active .special-actions.christmas-mass-active {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 760px) {
+  .special-header.christmas-header-active {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .special-header.christmas-header-active .special-actions.christmas-mass-active,
+  .special-header.christmas-header-active .christmas-mass-actions {
+    width: 100%;
+    max-width: 100%;
   }
 }
