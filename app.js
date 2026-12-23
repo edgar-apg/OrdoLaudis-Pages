@@ -221,7 +221,10 @@ function scrollViewerIntoCenter() {
     const viewerTop = rect.top + window.scrollY;
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
     const targetHeight = Math.min(rect.height || 0, viewportHeight * .82);
-    const targetTop = Math.max(0, viewerTop - (viewportHeight - targetHeight) / 2);
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+    const targetTop = isMobile
+      ? Math.max(0, viewerTop - 10)
+      : Math.max(0, viewerTop - (viewportHeight - targetHeight) / 2);
 
     window.scrollTo({
       top: targetTop,
@@ -915,6 +918,25 @@ function scrollActiveLiturgyTabIntoView(behavior = "smooth") {
   });
 }
 
+function scrollActiveAdventTabIntoView(behavior = "smooth") {
+  if (!advientoTabs || activeMode !== "adviento") return;
+
+  const button = advientoTabs.querySelector(`button[data-key="${activeKey.adviento}"]`);
+  if (!button) return;
+
+  window.requestAnimationFrame(() => {
+    const tabRect = advientoTabs.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    const delta = (buttonRect.left + buttonRect.width / 2) - (tabRect.left + tabRect.width / 2);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    advientoTabs.scrollTo({
+      left: advientoTabs.scrollLeft + delta,
+      behavior: prefersReducedMotion ? "auto" : behavior
+    });
+  });
+}
+
 function updateTabs() {
   modeButtons.forEach(button => {
     button.classList.toggle("active", button.dataset.mode === activeMode);
@@ -983,6 +1005,7 @@ function updateTabs() {
 
   updateSuggestedHourUI();
   scrollActiveLiturgyTabIntoView();
+  scrollActiveAdventTabIntoView();
 }
 
 function resetLiturgyGuide() {

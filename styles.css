@@ -3808,3 +3808,22 @@ footer {
     max-width: 100%;
   }
 }
+
+/* Honor hidden even when button/nav display rules are present later in the sheet. */
+#christmas-mass-buttons[hidden],
+#christmas-mass-buttons .santoral-link[hidden],
+#christmas-mass-buttons .santoral-link.hidden {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .special-card {
+    max-height: 62vh !important;
+  }
+
+  #viewer {
+    height: 58vh !important;
+    min-height: 18rem !important;
+    max-height: 30rem;
+  }
+}
