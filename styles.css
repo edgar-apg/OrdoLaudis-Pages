@@ -3779,10 +3779,10 @@ footer {
 }
 
 .special-header.christmas-header-active .christmas-mass-actions .santoral-link {
-  min-height: 2.5rem;
-  padding: .5rem .7rem;
-  font-size: .68rem;
-  letter-spacing: .04em;
+  min-height: 2rem;
+  padding: .34rem .5rem;
+  font-size: .58rem;
+  letter-spacing: .025em;
   line-height: 1.2;
 }
 
@@ -3816,13 +3816,74 @@ footer {
   display: none !important;
 }
 
+.special-header.christmas-header-active {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.special-header.christmas-header-active .special-actions.christmas-mass-active {
+  flex-shrink: 0;
+}
+
+.special-card .special-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+}
+
 @media (max-width: 760px) {
   .special-card {
     max-height: 62vh !important;
   }
 
+  .special-header.christmas-header-active {
+    padding: .5rem .6rem !important;
+    gap: .3rem !important;
+  }
+
+  .special-header.christmas-header-active .special-actions.christmas-mass-active {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem !important;
+    margin-top: 0 !important;
+  }
+
+  .special-header.christmas-header-active .christmas-mass-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
+    gap: .3rem;
+  }
+
+  .special-header.christmas-header-active .christmas-mass-actions .santoral-link {
+    order: initial !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 1.9rem !important;
+    padding: .25rem .3rem !important;
+    font-size: .55rem !important;
+    letter-spacing: .01em !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .special-header.christmas-header-active .special-font-controls {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    align-self: flex-end;
+  }
+
+  .special-card .special-body {
+    max-height: none !important;
+    overflow-y: auto;
+  }
+
   #viewer {
-    height: 58vh !important;
+    height: 56vh !important;
     min-height: 18rem !important;
     max-height: 30rem;
   }
